@@ -1,0 +1,4 @@
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.AssemblyInfoInputs.cache
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.AssemblyInfo.cs
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.csproj.CoreCompileInputs.cache

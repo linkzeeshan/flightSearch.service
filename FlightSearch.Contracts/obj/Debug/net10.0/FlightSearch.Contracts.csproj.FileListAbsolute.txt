@@ -1,0 +1,11 @@
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\bin\Debug\net10.0\FlightSearch.Contracts.deps.json
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\bin\Debug\net10.0\FlightSearch.Contracts.dll
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\bin\Debug\net10.0\FlightSearch.Contracts.pdb
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.AssemblyInfoInputs.cache
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.AssemblyInfo.cs
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.csproj.CoreCompileInputs.cache
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.dll
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\refint\FlightSearch.Contracts.dll
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.pdb
+C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\ref\FlightSearch.Contracts.dll

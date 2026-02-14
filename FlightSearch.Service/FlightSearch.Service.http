@@ -1,0 +1,6 @@
+@FlightSearch.Service_HostAddress = http://localhost:5228
+
+GET {{FlightSearch.Service_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

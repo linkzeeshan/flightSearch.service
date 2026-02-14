@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="FlightSearch.Api/FlightSearch.Api.csproj" />
+    <Project Path="FlightSearch.Application/FlightSearch.Application.csproj" />
+    <Project Path="FlightSearch.Contracts/FlightSearch.Contracts.csproj" />
+    <Project Path="FlightSearch.Domain/FlightSearch.Domain.csproj" />
+    <Project Path="FlightSearch.Infrastructure/FlightSearch.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="FlightSearch.UnitTests/FlightSearch.UnitTests.csproj" />
+  </Folder>
+</Solution>
