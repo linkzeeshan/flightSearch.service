@@ -9,3 +9,15 @@ C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Infrastructure\ob
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Infrastructure\obj\Debug\net10.0\refint\FlightSearch.Infrastructure.dll
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.pdb
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Infrastructure\obj\Debug\net10.0\ref\FlightSearch.Infrastructure.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\bin\Debug\net10.0\FlightSearch.Infrastructure.deps.json
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\bin\Debug\net10.0\FlightSearch.Infrastructure.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\bin\Debug\net10.0\FlightSearch.Infrastructure.pdb
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.AssemblyInfoInputs.cache
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.AssemblyInfo.cs
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.csproj.CoreCompileInputs.cache
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.sourcelink.json
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\refint\FlightSearch.Infrastructure.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\FlightSearch.Infrastructure.pdb
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Infrastructure\obj\Debug\net10.0\ref\FlightSearch.Infrastructure.dll

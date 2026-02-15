@@ -9,3 +9,15 @@ C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Deb
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\refint\FlightSearch.Contracts.dll
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.pdb
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Contracts\obj\Debug\net10.0\ref\FlightSearch.Contracts.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\bin\Debug\net10.0\FlightSearch.Contracts.deps.json
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\bin\Debug\net10.0\FlightSearch.Contracts.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\bin\Debug\net10.0\FlightSearch.Contracts.pdb
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.AssemblyInfoInputs.cache
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.AssemblyInfo.cs
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.csproj.CoreCompileInputs.cache
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.sourcelink.json
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\refint\FlightSearch.Contracts.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\FlightSearch.Contracts.pdb
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Contracts\obj\Debug\net10.0\ref\FlightSearch.Contracts.dll

@@ -2,6 +2,16 @@
   "version": 3,
   "targets": {
     "net10.0": {
+      "FlightSearch.Contracts/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/FlightSearch.Contracts.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/FlightSearch.Contracts.dll": {}
+        }
+      },
       "FlightSearch.Domain/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -15,6 +25,11 @@
     }
   },
   "libraries": {
+    "FlightSearch.Contracts/1.0.0": {
+      "type": "project",
+      "path": "../FlightSearch.Contracts/FlightSearch.Contracts.csproj",
+      "msbuildProject": "../FlightSearch.Contracts/FlightSearch.Contracts.csproj"
+    },
     "FlightSearch.Domain/1.0.0": {
       "type": "project",
       "path": "../FlightSearch.Domain/FlightSearch.Domain.csproj",
@@ -23,27 +38,28 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "FlightSearch.Contracts >= 1.0.0",
       "FlightSearch.Domain >= 1.0.0"
     ]
   },
   "packageFolders": {
-    "C:\\Users\\ZAyyub\\.nuget\\packages\\": {},
+    "C:\\Users\\CDOXS\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\ZAyyub\\source\\repos\\FlightSearch.Service\\FlightSearch.Application\\FlightSearch.Application.csproj",
+      "projectUniqueName": "D:\\Companies\\CityLink\\Projects\\GitHub\\backend\\flightSearch.service\\FlightSearch.Application\\FlightSearch.Application.csproj",
       "projectName": "FlightSearch.Application",
-      "projectPath": "C:\\Users\\ZAyyub\\source\\repos\\FlightSearch.Service\\FlightSearch.Application\\FlightSearch.Application.csproj",
-      "packagesPath": "C:\\Users\\ZAyyub\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\ZAyyub\\source\\repos\\FlightSearch.Service\\FlightSearch.Application\\obj\\",
+      "projectPath": "D:\\Companies\\CityLink\\Projects\\GitHub\\backend\\flightSearch.service\\FlightSearch.Application\\FlightSearch.Application.csproj",
+      "packagesPath": "C:\\Users\\CDOXS\\.nuget\\packages\\",
+      "outputPath": "D:\\Companies\\CityLink\\Projects\\GitHub\\backend\\flightSearch.service\\FlightSearch.Application\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\ZAyyub\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\CDOXS\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -52,14 +68,18 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net10.0": {
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\ZAyyub\\source\\repos\\FlightSearch.Service\\FlightSearch.Domain\\FlightSearch.Domain.csproj": {
-              "projectPath": "C:\\Users\\ZAyyub\\source\\repos\\FlightSearch.Service\\FlightSearch.Domain\\FlightSearch.Domain.csproj"
+            "D:\\Companies\\CityLink\\Projects\\GitHub\\backend\\flightSearch.service\\FlightSearch.Contracts\\FlightSearch.Contracts.csproj": {
+              "projectPath": "D:\\Companies\\CityLink\\Projects\\GitHub\\backend\\flightSearch.service\\FlightSearch.Contracts\\FlightSearch.Contracts.csproj"
+            },
+            "D:\\Companies\\CityLink\\Projects\\GitHub\\backend\\flightSearch.service\\FlightSearch.Domain\\FlightSearch.Domain.csproj": {
+              "projectPath": "D:\\Companies\\CityLink\\Projects\\GitHub\\backend\\flightSearch.service\\FlightSearch.Domain\\FlightSearch.Domain.csproj"
             }
           }
         }

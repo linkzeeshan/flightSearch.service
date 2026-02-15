@@ -11,6 +11,7 @@ public enum SupplierErrorCodeDto
     NetworkError = 2,
     AuthError = 3,
     InvalidResponse = 4,
-    RateLimited = 5
+    RateLimited = 5,
+    SupplierError = 6
 }
 

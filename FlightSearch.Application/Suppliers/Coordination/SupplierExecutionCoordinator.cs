@@ -1,4 +1,4 @@
-﻿using System.Collections.Concurrent;
+﻿using System.Threading.Channels;
 using FlightSearch.Application.Abstractions;
 using FlightSearch.Application.Execution;
 using FlightSearch.Application.Pipelines;
@@ -16,29 +16,63 @@ public sealed class SupplierExecutionCoordinator
         _policy = policy;
     }
 
-    public async Task<IReadOnlyList<SupplierExecutionResult>> ExecuteAllAsync(
+    /// <summary>
+    /// Executes suppliers in parallel with concurrency limit and streams results as they complete.
+    /// This is NOT an aggregator - results are yielded immediately via IAsyncEnumerable.
+    /// </summary>
+    public async IAsyncEnumerable<SupplierExecutionResult> ExecuteAllStreamingAsync(
         IEnumerable<IAirlineSearchProvider> providers,
         SearchExecutionContext context,
         CancellationToken ct)
     {
-        var results = new ConcurrentBag<SupplierExecutionResult>();
-        using var semaphore = new SemaphoreSlim(_policy.MaxParallelSuppliers);
+        var providerList = providers.ToList();
+        if (providerList.Count == 0)
+            yield break;
 
-        var tasks = providers.Select(async p =>
+        var channel = Channel.CreateUnbounded<SupplierExecutionResult>(new UnboundedChannelOptions
         {
-            await semaphore.WaitAsync(ct);
-            try
-            {
-                var r = await _executor.ExecuteAsync(p, context, ct);
-                results.Add(r);
-            }
-            finally
-            {
-                semaphore.Release();
-            }
+            SingleReader = true,
+            SingleWriter = false
         });
 
-        await Task.WhenAll(tasks);
-        return results.ToList();
+        using var semaphore = new SemaphoreSlim(_policy.MaxParallelSuppliers);
+        var producerTask = Task.Run(async () =>
+        {
+            var tasks = providerList.Select(async provider =>
+            {
+                await semaphore.WaitAsync(ct);
+                try
+                {
+                    var result = await _executor.ExecuteAsync(provider, context, ct);
+                    await channel.Writer.WriteAsync(result, ct);
+                }
+                catch (Exception ex)
+                {
+                    // If executor fails catastrophically, write a failed result
+                    await channel.Writer.WriteAsync(new SupplierExecutionResult
+                    {
+                        SupplierCode = provider.SupplierCode,
+                        Status = Domain.Enums.SupplierStatus.Failed,
+                        ErrorMessage = ex.Message,
+                        DurationMs = 0
+                    }, CancellationToken.None);
+                }
+                finally
+                {
+                    semaphore.Release();
+                }
+            });
+
+            await Task.WhenAll(tasks);
+            channel.Writer.Complete();
+        }, ct);
+
+        // Stream results as they arrive
+        await foreach (var result in channel.Reader.ReadAllAsync(ct))
+        {
+            yield return result;
+        }
+
+        await producerTask;
     }
 }

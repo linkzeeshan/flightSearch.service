@@ -1,0 +1,23 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "FlightSearch.Domain/1.0.0": {
+        "runtime": {
+          "FlightSearch.Domain.dll": {}
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FlightSearch.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

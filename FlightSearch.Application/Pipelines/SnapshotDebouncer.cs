@@ -1,26 +1,38 @@
-﻿using FlightSearch.Application.Abstractions;
+﻿using FlightSearch.Application.Execution;
+using System.Collections.Concurrent;
 
 namespace FlightSearch.Application.Pipelines;
 
 public sealed class SnapshotDebouncer
 {
-    private readonly IStreamHub _streamHub;
-    private readonly TimeSpan _debounce;
-    private DateTime _lastSentUtc = DateTime.MinValue;
+    private readonly SearchExecutionPolicy _policy;
+    private readonly ConcurrentDictionary<Guid, DateTime> _lastPublished = new();
 
-    public SnapshotDebouncer(IStreamHub streamHub, TimeSpan debounce)
+    public SnapshotDebouncer(SearchExecutionPolicy policy)
     {
-        _streamHub = streamHub;
-        _debounce = debounce;
+        _policy = policy;
     }
 
-    public async Task TryPublishAsync(Guid searchSessionId, object snapshotEvent, CancellationToken ct)
+    public bool ShouldPublish(Guid searchSessionId, DateTime now)
     {
-        var now = DateTime.UtcNow;
-        if (now - _lastSentUtc < _debounce)
-            return;
+        if (!_lastPublished.TryGetValue(searchSessionId, out var lastTime))
+        {
+            _lastPublished[searchSessionId] = now;
+            return true;
+        }
 
-        _lastSentUtc = now;
-        await _streamHub.PublishAsync(searchSessionId, snapshotEvent, ct);
+        var elapsed = now - lastTime;
+        if (elapsed >= _policy.SnapshotDebounce)
+        {
+            _lastPublished[searchSessionId] = now;
+            return true;
+        }
+
+        return false;
+    }
+
+    public void Cleanup(Guid searchSessionId)
+    {
+        _lastPublished.TryRemove(searchSessionId, out _);
     }
 }

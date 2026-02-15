@@ -1,0 +1,53 @@
+{
+  "runtimeTarget": {
+    "name": ".NETCoreApp,Version=v10.0",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETCoreApp,Version=v10.0": {
+      "FlightSearch.Application/1.0.0": {
+        "dependencies": {
+          "FlightSearch.Contracts": "1.0.0",
+          "FlightSearch.Domain": "1.0.0"
+        },
+        "runtime": {
+          "FlightSearch.Application.dll": {}
+        }
+      },
+      "FlightSearch.Contracts/1.0.0": {
+        "runtime": {
+          "FlightSearch.Contracts.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "FlightSearch.Domain/1.0.0": {
+        "runtime": {
+          "FlightSearch.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "FlightSearch.Application/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "FlightSearch.Contracts/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "FlightSearch.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

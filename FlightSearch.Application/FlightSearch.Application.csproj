@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\FlightSearch.Domain\FlightSearch.Domain.csproj" />
+    <ProjectReference Include="..\FlightSearch.Contracts\FlightSearch.Contracts.csproj" />
   </ItemGroup>
 
 </Project>

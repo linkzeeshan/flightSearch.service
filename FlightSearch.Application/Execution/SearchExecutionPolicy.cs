@@ -12,7 +12,8 @@ public sealed class SearchExecutionPolicy
 
     public int MaxParallelSuppliers { get; set; } = 6;
 
-    public TimeSpan ExecutionLockTtl { get; set; } = TimeSpan.FromMinutes(2);
+    // Lock TTL must be > GlobalTimeout + buffer for cleanup
+    public TimeSpan ExecutionLockTtl { get; set; } = TimeSpan.FromSeconds(30);
 
     public TimeSpan SnapshotDebounce { get; set; } = TimeSpan.FromMilliseconds(350);
 }

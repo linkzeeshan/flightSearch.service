@@ -7,12 +7,12 @@ namespace FlightSearch.Contracts.Events
 {
     public class SupplierCompletedEventDto
     {
-        public SearchStatusDto FinalStatus { get; set; }
+        public string SupplierCode { get; set; } = string.Empty;
 
-        public List<string> TimedOutSuppliers { get; set; } = new();
+        public int DurationMs { get; set; }
 
-        public List<string> FailedSuppliers { get; set; } = new();
+        public DateTime CompletedAtUtc { get; set; }
 
-        public int TotalOffers { get; set; }
+        public SupplierStatusDto Status { get; set; }
     }
 }

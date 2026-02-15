@@ -2,3 +2,15 @@ C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.AssemblyInfoInputs.cache
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.AssemblyInfo.cs
 C:\Users\ZAyyub\source\repos\FlightSearch.Service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.csproj.CoreCompileInputs.cache
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.AssemblyInfoInputs.cache
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.AssemblyInfo.cs
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.csproj.CoreCompileInputs.cache
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.sourcelink.json
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\bin\Debug\net10.0\FlightSearch.Domain.deps.json
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\bin\Debug\net10.0\FlightSearch.Domain.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\bin\Debug\net10.0\FlightSearch.Domain.pdb
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\refint\FlightSearch.Domain.dll
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\FlightSearch.Domain.pdb
+D:\Companies\CityLink\Projects\GitHub\backend\flightSearch.service\FlightSearch.Domain\obj\Debug\net10.0\ref\FlightSearch.Domain.dll

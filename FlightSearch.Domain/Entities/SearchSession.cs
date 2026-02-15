@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Text;
+using FlightSearch.Domain.Enums;
 
 namespace FlightSearch.Domain.Entities
 {
@@ -14,14 +15,35 @@ namespace FlightSearch.Domain.Entities
 
         public DateTime CreatedAtUtc { get; private set; }
 
+        public DateTime? CompletedAtUtc { get; private set; }
+
         public List<SupplierExecution> Suppliers { get; private set; } = new();
 
-        public SearchSession(Guid id, string fingerprint)
+        private SearchSession() { }
+
+        public static SearchSession Create(Guid id, string fingerprint, DateTime createdAtUtc)
         {
-            Id = id;
-            Fingerprint = fingerprint;
-            Status = SearchStatus.Created;
-            CreatedAtUtc = DateTime.UtcNow;
+            return new SearchSession
+            {
+                Id = id,
+                Fingerprint = fingerprint,
+                Status = SearchStatus.Running,
+                CreatedAtUtc = createdAtUtc
+            };
+        }
+
+        public void UpdateStatus(SearchStatus status, DateTime? completedAtUtc = null)
+        {
+            Status = status;
+            if (completedAtUtc.HasValue)
+            {
+                CompletedAtUtc = completedAtUtc;
+            }
+        }
+
+        public void AddSupplier(SupplierExecution supplier)
+        {
+            Suppliers.Add(supplier);
         }
     }
 }

@@ -17,5 +17,9 @@ namespace FlightSearch.Domain.ValueObjects
         public DateTime DepartureTimeUtc { get; set; }
 
         public DateTime ArrivalTimeUtc { get; set; }
+
+        public int DurationMinutes { get; set; }
+
+        public string? OperatingCarrierCode { get; set; }
     }
 }
