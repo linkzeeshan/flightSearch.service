@@ -8,6 +8,8 @@ namespace FlightSearch.Contracts.Events
     public class SearchEventDto
     {
         public string Type { get; set; } = string.Empty;
+        
+        public string EventType { get; set; } = string.Empty;
 
         public Guid SearchSessionId { get; set; }
 

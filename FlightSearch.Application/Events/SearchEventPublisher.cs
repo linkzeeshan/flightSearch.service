@@ -3,21 +3,21 @@ using FlightSearch.Contracts.Enums;
 using FlightSearch.Contracts.Events;
 
 namespace FlightSearch.Application.Events;
-//typed SSE payloads
+
 public sealed class SearchEventPublisher : ISearchEventPublisher
 {
-    private readonly IStreamHub _streamHub;
+    private readonly IEventStream _eventStream;
 
-    public SearchEventPublisher(IStreamHub streamHub)
+    public SearchEventPublisher(IEventStream eventStream)
     {
-        _streamHub = streamHub;
+        _eventStream = eventStream;
     }
 
-    private static SearchEventDto Envelope(Guid searchSessionId, string type, object payload)
+    private static SearchEventDto Envelope(string eventType, Guid searchSessionId, object payload)
     {
         return new SearchEventDto
         {
-            Type = type,
+            EventType = eventType,
             SearchSessionId = searchSessionId,
             TimestampUtc = DateTime.UtcNow,
             Payload = payload
@@ -27,7 +27,7 @@ public sealed class SearchEventPublisher : ISearchEventPublisher
     public Task PublishSearchStartedAsync(Guid searchSessionId, CancellationToken ct)
     {
         var payload = new { SearchSessionId = searchSessionId };
-        return _streamHub.PublishAsync(searchSessionId, Envelope(searchSessionId, SearchEventTypes.SearchStarted, payload), ct);
+        return _eventStream.PublishAsync(searchSessionId, Envelope("search.started", searchSessionId, payload), ct);
     }
 
     public Task PublishSupplierStartedAsync(Guid searchSessionId, string supplierCode, CancellationToken ct)
@@ -39,7 +39,7 @@ public sealed class SearchEventPublisher : ISearchEventPublisher
             Status = SupplierStatusDto.Running
         };
 
-        return _streamHub.PublishAsync(searchSessionId, Envelope(searchSessionId, SearchEventTypes.SupplierStarted, payload), ct);
+        return _eventStream.PublishAsync(searchSessionId, Envelope("supplier.started", searchSessionId, payload), ct);
     }
 
     public Task PublishSupplierPartialAsync(Guid searchSessionId, string supplierCode, IReadOnlyList<FlightSearch.Contracts.Shared.OfferDto> offers, CancellationToken ct)
@@ -50,7 +50,7 @@ public sealed class SearchEventPublisher : ISearchEventPublisher
             Offers = offers.ToList()
         };
 
-        return _streamHub.PublishAsync(searchSessionId, Envelope(searchSessionId, SearchEventTypes.SupplierPartialResult, payload), ct);
+        return _eventStream.PublishAsync(searchSessionId, Envelope("supplier.partial", searchSessionId, payload), ct);
     }
 
     public Task PublishSupplierCompletedAsync(Guid searchSessionId, string supplierCode, int durationMs, CancellationToken ct)
@@ -63,7 +63,7 @@ public sealed class SearchEventPublisher : ISearchEventPublisher
             Status = SupplierStatusDto.Completed
         };
 
-        return _streamHub.PublishAsync(searchSessionId, Envelope(searchSessionId, SearchEventTypes.SupplierCompleted, payload), ct);
+        return _eventStream.PublishAsync(searchSessionId, Envelope("supplier.completed", searchSessionId, payload), ct);
     }
 
     public Task PublishSupplierFailedAsync(Guid searchSessionId, string supplierCode, SupplierErrorCodeDto errorCode, string message, int durationMs, bool isRetryable, CancellationToken ct)
@@ -78,7 +78,7 @@ public sealed class SearchEventPublisher : ISearchEventPublisher
             OccurredAtUtc = DateTime.UtcNow
         };
 
-        return _streamHub.PublishAsync(searchSessionId, Envelope(searchSessionId, SearchEventTypes.SupplierFailed, payload), ct);
+        return _eventStream.PublishAsync(searchSessionId, Envelope("supplier.failed", searchSessionId, payload), ct);
     }
 
     public Task PublishSearchSnapshotAsync(Guid searchSessionId, IReadOnlyList<FlightSearch.Contracts.Shared.OfferDto> offers, int completedSuppliers, int failedSuppliers, CancellationToken ct)
@@ -91,7 +91,7 @@ public sealed class SearchEventPublisher : ISearchEventPublisher
             FailedSuppliers = failedSuppliers
         };
 
-        return _streamHub.PublishAsync(searchSessionId, Envelope(searchSessionId, SearchEventTypes.SearchSnapshot, payload), ct);
+        return _eventStream.PublishAsync(searchSessionId, Envelope("search.snapshot", searchSessionId, payload), ct);
     }
 
     public Task PublishSearchCompletedAsync(Guid searchSessionId, SearchStatusDto finalStatus, int totalOffers, IReadOnlyList<string> timedOutSuppliers, IReadOnlyList<string> failedSuppliers, CancellationToken ct)
@@ -104,6 +104,6 @@ public sealed class SearchEventPublisher : ISearchEventPublisher
             FailedSuppliers = failedSuppliers.ToList()
         };
 
-        return _streamHub.PublishAsync(searchSessionId, Envelope(searchSessionId, SearchEventTypes.SearchCompleted, payload), ct);
+        return _eventStream.PublishAsync(searchSessionId, Envelope("search.completed", searchSessionId, payload), ct);
     }
 }

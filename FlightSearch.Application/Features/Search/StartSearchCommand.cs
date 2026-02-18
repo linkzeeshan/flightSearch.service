@@ -19,6 +19,6 @@ public sealed class StartSearchCommand
 
     public List<string> Suppliers { get; set; } = new();
 
-    public List<(string Origin, string Destination, DateTime DepartureDate)> Legs { get; set; } = new();
+    public List<SearchLeg> Legs { get; set; } = new();
 }
 

@@ -1,5 +1,6 @@
 ﻿using FlightSearch.Application.Execution;
 using FlightSearch.Application.Abstractions;
+using FlightSearch.Application.Events;
 using FlightSearch.Domain.Enums;
 
 namespace FlightSearch.Application.Pipelines;
@@ -7,10 +8,12 @@ namespace FlightSearch.Application.Pipelines;
 public sealed class SupplierExecutor
 {
     private readonly SearchExecutionPolicy _policy;
+    private readonly ISearchEventPublisher _eventPublisher;
 
-    public SupplierExecutor(SearchExecutionPolicy policy)
+    public SupplierExecutor(SearchExecutionPolicy policy, ISearchEventPublisher eventPublisher)
     {
         _policy = policy;
+        _eventPublisher = eventPublisher;
     }
 
     public async Task<SupplierExecutionResult> ExecuteAsync(
@@ -24,6 +27,12 @@ public sealed class SupplierExecutor
         {
             using var supplierCts = CancellationTokenSource.CreateLinkedTokenSource(ct);
             supplierCts.CancelAfter(_policy.SupplierTimeout);
+
+            // ✅ EXPLICIT SupplierStarted event BEFORE execution
+            await _eventPublisher.PublishSupplierStartedAsync(
+                context.SearchSessionId,
+                provider.SupplierCode,
+                ct);
 
             var offers = await provider.SearchAsync(context, supplierCts.Token);
 
